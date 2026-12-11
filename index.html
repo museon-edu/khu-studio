@@ -546,6 +546,52 @@
     .hero h1{font-size:27px;}
     .tag-grid{grid-template-columns:1fr;}
   }
+
+  /* ===== 모바일 시인성·경계 강화 (버튼·입력칸·카드) ===== */
+  .card, .style-row {
+    border: 1.5px solid #CBD5E1 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .home-card {
+    border: 1.5px solid #CBD5E1 !important;
+  }
+  .chip, .tag-btn, .studio-opt, .text-opt, .check label {
+    background: #EEF2FF !important;
+    border: 1.5px solid #C7D2FE !important;
+    color: #1E293B !important;
+  }
+  .chip[aria-pressed="true"], .studio-opt[aria-pressed="true"], .studio-opt.on {
+    background: #4F46E5 !important;
+    border-color: #4F46E5 !important;
+    color: #FFFFFF !important;
+  }
+  .text-opt[aria-pressed="true"], .check label:has(input:checked) {
+    background: #E0E7FF !important;
+    border: 2px solid #4F46E5 !important;
+    color: #3730A3 !important;
+  }
+  .seg {
+    background: #E2E8F0 !important;
+    padding: 4px !important;
+    border-radius: 14px !important;
+  }
+  .seg-btn[aria-selected="true"] {
+    background: #4F46E5 !important;
+    color: #FFFFFF !important;
+  }
+  .field input, .field textarea, .prompt {
+    background: #F8FAFC !important;
+    border: 1.5px solid #94A3B8 !important;
+    color: #0F172A !important;
+  }
+  .field input::placeholder, .field textarea::placeholder {
+    color: #64748B !important;
+  }
+  .field input:focus, .field textarea:focus {
+    background: #FFFFFF !important;
+    border-color: #4F46E5 !important;
+    box-shadow: 0 0 0 3px #E0E7FF !important;
+  }
 </style>
 </head>
 <body>
