@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나만의 AI 음악 창작 스튜디오 | MuseOn Education</title>
+<link rel="icon" type="image/png" href="museon-icon.png">
+<link rel="apple-touch-icon" href="museon-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -378,6 +380,9 @@
   .text-opt b{display:block;font-size:17px;font-weight:800;}
   .text-opt span{font-size:14px;color:var(--sub);}
   .text-opt[aria-pressed="true"]{background:var(--point-soft);border-color:var(--point);color:var(--point-dark);}
+  .genre-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+  .genre-opts .text-opt{min-height:82px;padding:10px 12px;}
+  .genre-opts .text-opt span{display:block;line-height:1.45;margin-top:2px;}
 
   /* 홈 화면 */
   a.brand{text-decoration:none;cursor:pointer;}
@@ -1161,7 +1166,7 @@
   <div class="card">
     <h3>사이트 바로가기</h3>
     <a class="link-btn" href="https://suno.com" target="_blank" rel="noopener">Suno 열기 <span class="arrow">새 창 ↗</span></a>
-    <a class="link-btn" href="https://gyeolsori.com" target="_blank" rel="noopener">결소리 무료 마스터링 열기 <span class="arrow">새 창 ↗</span></a>
+    <a class="link-btn" href="https://gyeolsori.com" target="_blank" rel="noopener">마스터링 하러가기 <span class="arrow">새 창 ↗</span></a>
   </div>
 
   <div class="card">
@@ -1209,14 +1214,22 @@
   <div class="card">
     <h3>내 노래 정보 넣기</h3>
     <div class="field">
-      <label for="c-title">① 곡 제목 <span class="hint">그림 분위기 참고용이에요 (④에서 글자로 넣을 수도 있어요)</span></label>
+      <label for="c-title">① 곡 제목 <span class="hint">그림 분위기 참고용이에요 (⑤에서 글자로 넣을 수도 있어요)</span></label>
       <input id="c-title" data-cov="title" placeholder="예: 인생아">
     </div>
     <div class="field col">
       <label for="c-lyrics">② 내 가사 붙여넣기 <span class="hint">가사 전체 또는 노래 내용 한 줄도 괜찮아요</span></label>
       <textarea id="c-lyrics" data-cov="lyrics" style="min-height:160px" placeholder="예: 바쁘게 달려온 인생, 오늘만은 쉬어 가자는 노래"></textarea>
     </div>
-    <p class="studio-q" style="font-weight:800;margin:4px 0 8px">③ 그림 느낌 고르기 <small style="font-size:14px;font-weight:600;color:var(--sub)">1개 선택</small></p>
+    <p class="studio-q" style="font-weight:800;margin:18px 0 8px">③ 내 노래 장르 고르기 <small style="font-size:14px;font-weight:600;color:var(--sub)">1개 선택 · 요즘 앨범 자켓 느낌이 프롬프트에 들어가요</small></p>
+    <div class="genre-opts" id="cov-genre">
+      <button type="button" class="text-opt" data-genre="발라드" aria-pressed="false"><b>🌙 발라드</b><span>차분한 인물·풍경 사진에 작은 제목</span></button>
+      <button type="button" class="text-opt" data-genre="인디" aria-pressed="false"><b>🎞️ 인디</b><span>필름 사진이나 수채화 그림처럼 부드럽게</span></button>
+      <button type="button" class="text-opt" data-genre="트로트" aria-pressed="false"><b>🎤 트로트</b><span>얼굴 크게, 노래 제목도 크고 선명하게</span></button>
+      <button type="button" class="text-opt" data-genre="댄스/K-POP" aria-pressed="false"><b>💃 댄스/K-POP</b><span>화려하고 통통 튀는 화보 느낌, 영문 제목</span></button>
+    </div>
+
+    <p class="studio-q" style="font-weight:800;margin:18px 0 8px">④ 그림 느낌 고르기 <small style="font-size:14px;font-weight:600;color:var(--sub)">1개 선택</small></p>
     <div class="thumb-grid" id="cov-style">
       <button type="button" class="thumb-opt" aria-pressed="false" data-style="따뜻한 수채화">
         <span class="thumb"><img src="images/style-watercolor.webp" alt="따뜻한 수채화 예시" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="thumb-emo">🎨</span></span>
@@ -1236,7 +1249,7 @@
       </button>
     </div>
 
-    <p class="studio-q" style="font-weight:800;margin:18px 0 8px">④ 제목 글자 넣기 <small style="font-size:14px;font-weight:600;color:var(--sub)">1개 선택</small></p>
+    <p class="studio-q" style="font-weight:800;margin:18px 0 8px">⑤ 제목 글자 넣기 <small style="font-size:14px;font-weight:600;color:var(--sub)">1개 선택</small></p>
     <div class="text-opts" id="cov-text">
       <button type="button" class="text-opt" data-text="none" aria-pressed="true"><b>글자 없이 그림만</b><span>추천 · 제목은 미리캔버스에서 넣어요</span></button>
       <button type="button" class="text-opt" data-text="title" aria-pressed="false"><b>그림 위에 제목 글자도 넣기</b><span>챗GPT가 제목을 그림에 함께 그려요</span></button>
@@ -1665,6 +1678,25 @@
   }
   var COVER_EMPTY = '노래에 어울리게 알아서 정해 줘';
   var covTitle = $('c-title'), covLyrics = $('c-lyrics'), covBtns = document.querySelectorAll('#cov-style .thumb-opt');
+  var genreBtns = document.querySelectorAll('#cov-genre .text-opt');
+  var covGenre = store.get('museon-cov-genre') || '';
+  /* 멜론 차트 앨범 자켓 경향(2026-12-12 실측) 기준 장르별 구도·글자 배치 */
+  var GENRE_GUIDE = {
+    '발라드': { comp:'인물이나 감성적인 풍경·오브제를 여백 있게 배치한 차분한 구도', title:'제목은 손글씨나 얇은 명조체로 작게', none:'제목이 들어갈 여백을 넉넉히' },
+    '인디': { comp:'필름 감성 스냅 사진이나 수채화·색연필 일러스트 같은 미니멀한 구도', title:'제목은 없거나 모서리에 아주 작게', none:'제목이 들어갈 자리는 모서리에 작게' },
+    '트로트': { comp:'인물을 크게 보여 주고 배경은 화사하게 꾸민 구도', title:'제목은 크고 선명한 한글 글자(붓글씨나 굵은 고딕)로 또렷하게', none:'윗부분에 큰 제목이 들어갈 여백을' },
+    '댄스/K-POP': { comp:'콘셉트 화보처럼 강렬하거나 3D·키치한 오브제를 쓴 통통 튀는 구도', title:'제목은 영문 타이틀이나 로고처럼 디자인해서', none:'영문 제목이 들어갈 자리를 비워' }
+  };
+  function genreGuide(){
+    var g = GENRE_GUIDE[covGenre]; if(!g) return '';
+    return covGenre + ' 앨범 자켓답게 ' + g.comp + '로 그려 줘. ' + (covText === 'title' ? g.title + ' 넣어 줘.' : g.none + ' 남겨 줘.');
+  }
+  genreBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      covGenre = covGenre === b.dataset.genre ? '' : b.dataset.genre;
+      store.set('museon-cov-genre', covGenre); renderCover();
+    });
+  });
   var textBtns = document.querySelectorAll('#cov-text .text-opt');
   textBtns.forEach(function(b){ b.addEventListener('click', function(){ covText = b.dataset.text; store.set('museon-cov-text', covText); renderCover(); }); });
   var covStyle = store.get('museon-cov-style') || '';
@@ -1683,11 +1715,13 @@
     return [
       ['1. 곡 제목(참고용): ', covTitle.value.trim(), false],
       ['2. 노래 가사/내용: ', lyr, lyr.indexOf('\n') > -1],
-      ['3. 그림 느낌: ', covStyle, false]
+      ['3. 장르와 자켓 구도: ', genreGuide(), false],
+      ['4. 그림 느낌: ', covStyle, false]
     ];
   }
   function renderCover(){
     covBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.style === covStyle ? 'true' : 'false'); });
+    genreBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.genre === covGenre ? 'true' : 'false'); });
     textBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.text === covText ? 'true' : 'false'); });
     var box = $('p-cover'); box.textContent = '';
     box.appendChild(document.createTextNode(COVER_HEAD));
