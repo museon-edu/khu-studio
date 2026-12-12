@@ -366,6 +366,9 @@
   .thumb-emo{display:none;}
   .thumb.noimg{display:flex;align-items:center;justify-content:center;background:var(--point-soft);}
   .thumb.noimg .thumb-emo{display:block;font-size:44px;}
+  .thumb.auto-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;background:linear-gradient(135deg,#EEF2FF 0%,#F5F3FF 100%);border:1px dashed #A5B4FC;}
+  .thumb.auto-box .auto-ico{font-size:40px;line-height:1;}
+  .thumb.auto-box .auto-sub{font-size:13px;font-weight:700;color:var(--point-dark);line-height:1.35;}
   .thumb-name{font-size:16px;font-weight:800;line-height:1.35;}
   .thumb-opt[aria-pressed="true"]{background:var(--point-soft);border-color:var(--point);color:var(--point-dark);}
   .thumb-opt[aria-pressed="true"]::after{
@@ -1243,9 +1246,9 @@
         <span class="thumb"><img src="images/style-photo.webp" alt="아날로그 사진 예시" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="thumb-emo">📷</span></span>
         <span class="thumb-name">📷 아날로그 사진</span>
       </button>
-      <button type="button" class="thumb-opt" aria-pressed="false" data-style="포근한 유화">
-        <span class="thumb"><img src="images/style-oil.webp" alt="포근한 유화 예시" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="thumb-emo">🖌️</span></span>
-        <span class="thumb-name">🖌️ 포근한 유화</span>
+      <button type="button" class="thumb-opt" aria-pressed="false" data-style="장르 트렌드 자동">
+        <span class="thumb auto-box"><span class="auto-ico">✨</span><span class="auto-sub">고른 장르 유행대로<br>자동 맞춤 (추천)</span></span>
+        <span class="thumb-name">✨ 장르 트렌드 자동</span>
       </button>
     </div>
 
@@ -1680,16 +1683,41 @@
   var covTitle = $('c-title'), covLyrics = $('c-lyrics'), covBtns = document.querySelectorAll('#cov-style .thumb-opt');
   var genreBtns = document.querySelectorAll('#cov-genre .text-opt');
   var covGenre = store.get('museon-cov-genre') || '';
-  /* 멜론 차트 앨범 자켓 경향(2026-12-12 실측) 기준 장르별 구도·글자 배치 */
+  /* 멜론 차트 앨범 자켓 경향(2026-12-12 실측) 기준 장르별 구도·여백·글자 배치와 자동 화풍 분리 */
   var GENRE_GUIDE = {
-    '발라드': { comp:'인물이나 감성적인 풍경·오브제를 여백 있게 배치한 차분한 구도', title:'제목은 손글씨나 얇은 명조체로 작게', none:'제목이 들어갈 여백을 넉넉히' },
-    '인디': { comp:'필름 감성 스냅 사진이나 수채화·색연필 일러스트 같은 미니멀한 구도', title:'제목은 없거나 모서리에 아주 작게', none:'제목이 들어갈 자리는 모서리에 작게' },
-    '트로트': { comp:'인물을 크게 보여 주고 배경은 화사하게 꾸민 구도', title:'제목은 크고 선명한 한글 글자(붓글씨나 굵은 고딕)로 또렷하게', none:'윗부분에 큰 제목이 들어갈 여백을' },
-    '댄스/K-POP': { comp:'콘셉트 화보처럼 강렬하거나 3D·키치한 오브제를 쓴 통통 튀는 구도', title:'제목은 영문 타이틀이나 로고처럼 디자인해서', none:'영문 제목이 들어갈 자리를 비워' }
+    '발라드': {
+      comp:'인물이나 감성적인 풍경·오브제를 여백 있게 배치한 차분한 구도',
+      title:'제목은 손글씨나 얇은 명조체로 작게',
+      none:'제목이 들어갈 여백을 넉넉히',
+      autoStyle:'멜론 발라드 트렌드처럼 차분한 인물 스냅이나 감성 풍경·오브제 사진 느낌'
+    },
+    '인디': {
+      comp:'여백과 여운이 느껴지는 미니멀하고 서정적인 구도',
+      title:'제목은 없거나 모서리에 아주 작게',
+      none:'제목이 들어갈 자리는 모서리에 작게',
+      autoStyle:'멜론 인디 트렌드처럼 필름 감성 스냅 사진 또는 부드러운 수채화·색연필 일러스트 느낌'
+    },
+    '트로트': {
+      comp:'중심 인물을 또렷하게 두고 배경은 화사하게 채운 구도',
+      title:'제목은 크고 선명한 한글 글자(붓글씨나 굵은 고딕)로 또렷하게',
+      none:'윗부분에 큰 제목이 들어갈 여백을',
+      autoStyle:'멜론 트로트 트렌드처럼 밝고 선명한 인물 화보 사진 느낌'
+    },
+    '댄스/K-POP': {
+      comp:'시선을 확 끄는 세련되고 통통 튀는 역동적인 구도',
+      title:'제목은 영문 타이틀이나 로고처럼 디자인해서',
+      none:'영문 제목이 들어갈 자리를 비워',
+      autoStyle:'멜론 K-POP 트렌드처럼 세련된 콘셉트 화보나 감각적인 3D·키치 그래픽 느낌'
+    }
   };
   function genreGuide(){
     var g = GENRE_GUIDE[covGenre]; if(!g) return '';
     return covGenre + ' 앨범 자켓답게 ' + g.comp + '로 그려 줘. ' + (covText === 'title' ? g.title + ' 넣어 줘.' : g.none + ' 남겨 줘.');
+  }
+  function styleText(){
+    if(covStyle !== '장르 트렌드 자동') return covStyle;
+    var g = GENRE_GUIDE[covGenre];
+    return g ? g.autoStyle : '고른 노래 분위기에 어울리는 최신 앨범 커버 스타일';
   }
   genreBtns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -1716,7 +1744,7 @@
       ['1. 곡 제목(참고용): ', covTitle.value.trim(), false],
       ['2. 노래 가사/내용: ', lyr, lyr.indexOf('\n') > -1],
       ['3. 장르와 자켓 구도: ', genreGuide(), false],
-      ['4. 그림 느낌: ', covStyle, false]
+      ['4. 그림 느낌: ', styleText(), false]
     ];
   }
   function renderCover(){
