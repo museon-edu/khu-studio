@@ -327,7 +327,7 @@
     background:transparent;color:var(--sub);line-height:1.3;padding:4px 6px;
   }
   .seg-btn[aria-selected="true"]{background:var(--point);color:#fff;}
-  .seg.big .seg-btn{min-height:56px;font-size:16px;}
+  .seg.big .seg-btn{min-height:56px;font-size:16px;} .seg[data-seg="lyr"] .seg-btn{font-size:15px;padding:6px 2px;line-height:1.35;letter-spacing:-.2px;} .seg[data-seg="lyr"] .seg-btn .nb{white-space:nowrap;} @media (max-width:380px){ .seg[data-seg="lyr"] .seg-btn{font-size:14px;letter-spacing:-.3px;} }
   .seg-desc{font-size:16px;color:var(--sub);}
 
   /* 2주차 팁 카드 */
@@ -649,7 +649,7 @@
     <button type="button" class="home-card" data-go="4"><span class="hc-week">4주차</span><span class="hc-title">작곡가 의뢰서 스튜디오</span><span class="hc-arrow" aria-hidden="true">›</span></button>
     <button type="button" class="home-card" data-go="5"><span class="hc-week">5주차</span><span class="hc-title">음원 완성 및 자동 마스터링</span><span class="hc-arrow" aria-hidden="true">›</span></button>
     <button type="button" class="home-card" data-go="6"><span class="hc-week">6주차</span><span class="hc-title">앨범 자켓 만들기</span><span class="hc-arrow" aria-hidden="true">›</span></button>
-    <button type="button" class="home-card" data-go="7"><span class="hc-week">7주차</span><span class="hc-title">디스트로키드 음원 발매</span><span class="hc-arrow" aria-hidden="true">›</span></button>
+    <button type="button" class="home-card" data-go="7"><span class="hc-week">7주차</span><span class="hc-title">글로벌 음원 발매</span><span class="hc-arrow" aria-hidden="true">›</span></button>
     <button type="button" class="home-card" data-go="8"><span class="hc-week">8주차</span><span class="hc-title">공동 앨범 감상 및 활용</span><span class="hc-arrow" aria-hidden="true">›</span></button>
   </div>
 </section>
@@ -967,12 +967,12 @@
     <a class="link-btn" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT 열기 <span class="arrow">새 창 ↗</span></a>
   </div>
 
-  <div class="seg big" role="tablist" data-seg="lyr">
-    <button type="button" class="seg-btn" data-show="lyr-m1" aria-selected="true">직접 입력해서 복사</button>
-    <button type="button" class="seg-btn" data-show="lyr-m2" aria-selected="false">종이 사진 찍어 보내기</button>
+  <div class="seg big" role="tablist" data-seg="lyr" data-seg-key="lyr2">
+    <button type="button" class="seg-btn" data-show="lyr-m2" aria-selected="true"><span class="nb">방법 1 ·</span> <span class="nb">손글씨로 가사 만들기</span></button>
+    <button type="button" class="seg-btn" data-show="lyr-m1" aria-selected="false"><span class="nb">방법 2 ·</span> <span class="nb">간단한 입력으로 만들기</span></button>
   </div>
 
-<div class="seg-panel" id="lyr-m1">
+<div class="seg-panel" id="lyr-m1" hidden>
   <div class="card">
     <h3>내 이야기 입력하기</h3>
     <div class="field">
@@ -1019,7 +1019,7 @@
   </div>
 
 </div>
-<div class="seg-panel" id="lyr-m2" hidden>
+<div class="seg-panel" id="lyr-m2">
   <div class="card">
     <h3>손글씨 사진 보내는 순서</h3>
     <ol class="steps">
@@ -1039,7 +1039,7 @@
 </div>
 
   <div class="note">
-    <strong>마음에 안 들면?</strong>
+    <div style="margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--line)"><h3 style="margin:0 0 10px;font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.3px">가사 완성 후 · 수노에서 맛보기로 1곡 들어보기</h3><p style="margin:0 0 10px;font-size:16px;color:var(--sub);line-height:1.65">오늘은 가사 느낌만 들어보는 테스트예요. Suno Custom 모드에서 Lyrics엔 위 가사를, Style 칸엔 아래 기본 트로트 스타일 1줄을 복사해 넣어 보세요. (내 취향 장르·악기는 4주차에서 고릅니다!)</p><div class="style-row" style="margin:0"><pre class="prompt style-box" id="w3-style" style="margin:0 0 8px">upbeat K-trot, bouncy rhythm, brass section, saxophone, accordion, energetic korean vocal, 125 bpm</pre><button class="copy-btn ghost" data-target="w3-style">스타일 복사</button></div></div><strong>마음에 안 들면?</strong>
     "후렴을 더 밝게 바꿔줘", "2절을 더 짧게 줄여줘"처럼 이어서 부탁하면 고쳐줍니다. 완성된 가사는 꼭 따로 저장해 두세요. 4주차에 씁니다.
   </div>
 </section>
@@ -1294,7 +1294,7 @@
 <section class="week" id="week-7" role="tabpanel">
   <div class="week-head">
     <span class="badge">7주차</span>
-    <h2 class="week-title">디스트로키드 음원 유통 등록</h2>
+    <h2 class="week-title">글로벌 전세계 음원 발매하기</h2>
     <p class="week-desc">입력할 정보를 아래 메모장에 미리 정리하고, 하나씩 복사해서 붙여넣으세요.</p>
   </div>
 
@@ -1482,7 +1482,7 @@
 
   /* 전환 버튼 (2주차 비교 / 3주차 방법 선택) */
   document.querySelectorAll('.seg[data-seg]').forEach(function(seg){
-    var key = 'museon-seg-' + seg.dataset.seg, btns = seg.querySelectorAll('.seg-btn');
+    var key = 'museon-seg-' + (seg.dataset.segKey || seg.dataset.seg), btns = seg.querySelectorAll('.seg-btn');
     function show(id){
       btns.forEach(function(b){
         var on = b.dataset.show === id;
@@ -1525,7 +1525,35 @@
     '8. 전체 가사가 지나치게 길어지지 않도록 구성하고, 완성 후 음절과 문장의 자연스러움을 검수한다.\n' +
     '9. 노래 제목과 Suno용 전체 가사를 각각의 코드 블록으로 출력하며, 별도의 설명은 하지 않는다.';
   var BLANK = '[              ]';
-  $('p-photo').textContent = '첨부한 손글씨 메모를 바탕으로 아래 9가지 [작사 조건]을 지켜 Suno용 노래 가사를 만들어 줘.' + LYRIC_RULES;
+  $('p-photo').textContent = '첨부한 사진은 제가 손글씨로 작성한 노래 가사 메모지입니다.
+
+사진 속 손글씨를 읽고 제가 작성한 이야기, 감정, 원하는 분위기, 꼭 넣고 싶은 단어를 가사에 반영해 주세요.
+
+메모지의 내용을 다음과 같이 활용해 주세요.
+- 요즘의 나 → 1절
+- 올해 꼭 이루고 싶은 것 → 후렴의 핵심 메시지
+- 그 이유와 의미 → 2절
+- 나에게 건네는 한마디 → 브릿지 또는 마지막 후렴
+
+제가 작성하지 않은 경험이나 사실을 임의로 추가하지 말아 주세요. 중요한 글씨를 읽기 어렵다면 작사하기 전에 저에게 확인해 주세요. 장르를 지정하지 않았다면 이야기와 분위기에 어울리는 장르를 선택해 주세요.
+
+아래 9가지 [작사 조건]을 지켜 Suno용 노래 가사를 만들어 주세요.
+
+[작사 조건]
+1. 입력된 주제, 장르, 분위기, 감정을 바탕으로 자연스럽고 공감할 수 있는 가사를 작성한다.
+2. 장르에 어울리는 송폼을 구성하며, 다음 구조를 기본으로 한다.
+   - Verse: 4행씩 2문단, 총 8행
+   - Pre-Chorus: 4행 1문단
+   - Chorus: 4행씩 2문단, 총 8행
+   - Bridge: 4행 1문단
+   - Intro, Outro, 간주는 필요에 따라 구성한다.
+3. 한 행은 8~12음절을 기본으로 하되 장르와 템포에 따라 조절한다. 각 문단의 1·3행, 2·4행은 음절 길이를 비슷하게 맞춘다.
+4. 발음하기 쉬운 단어를 사용하고, 자연스러운 호흡과 리듬을 고려한다. 음절을 맞추기 위해 어색한 표현을 사용하지 않는다.
+5. 후렴은 짧고 기억하기 쉬운 핵심 문장을 활용하여 중독성을 높인다.
+6. 지나치게 익숙한 표현을 줄이고, 주인공의 감정과 상황이 자연스럽게 드러나도록 작성한다.
+7. [Verse 1], [Pre-Chorus], [Chorus], [Bridge] 등 영문 태그로 구간을 표시하고, 반복되는 후렴도 생략하지 않는다.
+8. 전체 가사가 지나치게 길어지지 않도록 구성하고, 완성 후 음절과 문장의 자연스러움을 검수한다.
+9. 노래 제목과 Suno용 전체 가사를 각각의 코드 블록으로 출력하며, 별도의 설명은 하지 않는다.';
 
   var lyrInputs = {};
   document.querySelectorAll('[data-lyr]').forEach(function(el){
